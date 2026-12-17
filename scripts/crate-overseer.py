@@ -28,7 +28,7 @@ MON = Path(os.environ.get("CRATE_MON", str(CRATE / "monitoring")))
 OUT_FILE = MON / "morning-briefing-health.json"
 HISTORY = MON / "overseer-history.jsonl"
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
-MODEL = os.environ.get("OVERSEER_MODEL", "qwen3:30b-a3b")
+MODEL = os.environ.get("OVERSEER_MODEL", "qwen3.8:27b")
 NUM_CTX = int(os.environ.get("OVERSEER_NUM_CTX", "8192"))
 MAX_AGE_MIN = {
     "latest-telemetry.txt": 30, "latest-sec-audit.txt": 1560,
@@ -106,7 +106,7 @@ Never mention a problem that is not in the confirmed issues list. Do not invent 
             "keep_alive": "2m", "options": {"num_ctx": NUM_CTX, "temperature": 0.1}}
     req = urllib.request.Request(f"{OLLAMA}/api/generate", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as resp:
+    with urllib.request.urlopen(req, timeout=600) as resp:
         raw = json.loads(resp.read().decode())["response"]
     raw = re.sub(r"(?s)<think>.*?</think>", "", raw).strip()
     data = json.loads(raw)

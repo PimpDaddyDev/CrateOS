@@ -53,3 +53,4 @@ scripts/latest_newsletter.md
 scripts/newsletters/
 scripts/rec_history.json
 scripts/daily_context.txt
+*.log.*

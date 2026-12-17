@@ -31,7 +31,7 @@ MON = Path(os.environ.get("CRATE_MON", str(CRATE / "monitoring")))
 ADIR = MON / "advisor"
 SUG = ADIR / "suggestions.json"
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
-MODEL = os.environ.get("ADVISOR_MODEL", os.environ.get("OVERSEER_MODEL", "qwen3:30b-a3b"))
+MODEL = os.environ.get("ADVISOR_MODEL", os.environ.get("OVERSEER_MODEL", "qwen3.8:27b"))
 NUM_CTX = int(os.environ.get("ADVISOR_NUM_CTX", "12288"))
 REPORTS = ["latest-health.txt", "latest-stack.txt", "latest-telemetry.txt", "latest-storage-health.txt",
            "latest-sec-audit.txt", "latest-trends.txt", "power.log", "overseer-history.jsonl"]

@@ -9,3 +9,18 @@ services:
     dns: [1.1.1.1, 8.8.8.8]
   crate-flaresolverr:
     dns: [1.1.1.1, 8.8.8.8]
+
+  cloudflare-ddns:
+    image: favonia/cloudflare-ddns:latest
+    container_name: crate-cloudflare-ddns
+    network_mode: host
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
+    environment:
+      - CLOUDFLARE_API_TOKEN=${CF_DNS_API_TOKEN}
+      - DOMAINS=ai.crateos.top,auth.crateos.top,jellyseerr.crateos.top,media.crateos.top,music.crateos.top,photos.crateos.top
+      - PROXIED=false
+      - IP6_PROVIDER=none

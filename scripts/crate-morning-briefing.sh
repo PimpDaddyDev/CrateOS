@@ -6,7 +6,7 @@ ENV_FILE="$HOME/.config/crateos.env"
 [[ -f "$ENV_FILE" ]] && source "$ENV_FILE"
 
 OLLAMA_URL="${OLLAMA_URL:-http://127.0.0.1:11434/api/generate}"
-MODEL="${OLLAMA_MODEL:-qwen3:30b-a3b}"
+MODEL="${OLLAMA_MODEL:-qwen3.8:27b}"
 WEBHOOK_URL="${CRATE_WEBHOOK_URL:-}"
 
 CONTEXT_FILE="$BASE/daily_context.txt"
