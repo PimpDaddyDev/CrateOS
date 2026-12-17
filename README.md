@@ -73,6 +73,7 @@ flowchart LR
     OWUI --> GPU1
     VPN --> POOL
     GPU0 --> POOL
+```
 
 ---
 
@@ -80,13 +81,13 @@ flowchart LR
 
 | Phase | Milestone | Status |
 | :--- | :--- | :---: |
-| **Media & Vault** | Jellyfin (NVENC), Seerr, *arr Stack, Gluetun Kill-Switch & Immich | ✅ Complete |
-| **Storage & Backups** | SSD Boot/Weights, 24 TB LSI SAS2308 MergerFS Pool & SMART Diagnostics | ✅ Complete |
-| **Local AI Core** | Tesla P40 `dumbledore-auto` Router (`gemma4:26b` + `qwen3.8:27b`), Open Terminal & SearXNG | ✅ Complete |
-| **Autonomous Ops & Docs** | 12-Job Cron Suite, Power State Machine, SSH Telemetry Banner & Grand Library Docs | ✅ Complete |
-| **Audio & Dashboard** | Navidrome/Lidarr Pipeline, `crateos-brain` Smart Shuffle & Homarr Telemetry Widgets | 🔄 In Progress |
-| **Voice & Agentic Automation** | n8n Daily arXiv/Morning Briefing, Local STT/TTS (`whisper`/`piper`) & Living Memory | 🔄 In Progress |
-| **Ingress & Workstation** | Direct-Ingress Migration (VPS Retirement), Engineering RAG Study Tool & 10GbE Link | 📅 Planned |
+| **Media & Vault** | Jellyfin (NVENC), Seerr, *arr Stack, Gluetun Kill-Switch & Immich | Complete |
+| **Storage & Backups** | SSD Boot/Weights, 24 TB LSI SAS2308 MergerFS Pool & SMART Diagnostics | Complete |
+| **Local AI Core** | Tesla P40 `dumbledore-auto` Router (`gemma4:26b` + `qwen3.8:27b`), Open Terminal & SearXNG | Complete |
+| **Autonomous Ops & Docs** | 12-Job Cron Suite, Power State Machine, SSH Telemetry Banner & Grand Library Docs | Complete |
+| **Audio & Dashboard** | Navidrome/Lidarr Pipeline, `crateos-brain` Smart Shuffle & Homarr Telemetry Widgets | In Progress |
+| **Voice & Agentic Automation** | n8n Daily arXiv/Morning Briefing, Local STT/TTS (`whisper`/`piper`) & Living Memory | In Progress |
+| **Ingress & Workstation** | Direct-Ingress Migration (VPS Retirement), Engineering RAG Study Tool & 10GbE Link | Planned |
 
 <details>
 <summary><strong>Future Hardware Upgrades &amp; R&amp;D</strong></summary>
