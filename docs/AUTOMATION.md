@@ -1,25 +1,26 @@
-# CrateOS Automation, Monitoring & Power Pipeline
+# CrateOS Automation, Scripts & Cron Pipeline
 
-Read-only monitoring, storage health, security auditing, activity-aware power management, and AI reporting for `crateos` (RTX 3070 + Tesla P40, LSI SAS2308, mergerfs `/mnt/storage`, Gluetun, and Open WebUI).
+## 1. Interactive SSH Boot Banner (`scripts/crate-boot-banner.sh`)
+Triggered on interactive SSH logins (`SHLVL == 1` in `~/.bashrc`) with `~/.hushlogin` suppressing Ubuntu's default MOTD. Non-interactive sessions (`scp`, `rsync`, `sftp`, cron) and nested subshells (`SHLVL > 1`) are bypassed cleanly.
 
-## Architecture Boundary
-Host cron scripts write flat reports and CSV history into `monitoring/` (gitignored). Open WebUI ("Dumbledore") mounts `CrateOS/` at `/mnt/crateos` and reads those reports via `crate_manager_tool.py` without Docker socket or root access. Secrets live only in `config/crate.conf` (`chmod 600`, gitignored) or Open WebUI Valves.
+### Key Features
+- **Typography & Pacing:** Draws `CrateOS` in **Pirata One** blackletter (with a ~1-in-10 rare **Manufacturing Consent** drop via `CRATE_FONT=main|rare`), rising dim then sweeping bright white with a crimson cross highlight, followed by Fallout-style typed status lines (`CRATE_SPEED` multiplier supported; press any key to skip).
+- **Live Telemetry & Honest Faults:** Reads GPU temperatures (`RTX 3070`, `Tesla P40`), MergerFS mount & usage (`NOT MOUNTED` if unmounted), `crate-gluetun` / `gluetun` health/running state, uptime, and `/var/run/reboot-required`. Any missing signal, unmounted pool, or unhealthy VPN increments `FAULTS` and switches status to `DEGRADED`.
+- **Terminal Bell Jingle:** Emits `\a` at completion so clients configured with `bellStyle: "audible"` and a local `bellSound` WAV (e.g., `C:\Sounds\crate-boot.wav`, with `assets/crate-boot-jingle.wav` archived in the repo) play a boot sting.
 
-## Active Cron Schedule
-| Script | Schedule | User | Role |
-| :--- | :--- | :--- | :--- |
-| `crate-telemetry.sh` | Every 5 min | `serverman` | Fast live host telemetry (`monitoring/latest-telemetry.txt`). |
-| `crate-collect.sh stack` | Every 10 min | `serverman` | Snapshots GPUs, power mode, Ollama models, and containers (`[FAIL]` unhealthy/restarting, `[WARN]` unexpected exits). |
-| `crate-collect.sh sample` | Every 15 min | `serverman` | Logs CPU, GPU0/1, `drivetemp`/`nvme`, RAM, and pool % to `monitoring/history/vitals.csv` (90-day cap). |
-| `crate-power-mode.sh auto` | Every 15 min | `root` | Overnight (`00:00-07:00`) idle savings (ignores SSH idle >1h, unloads Ollama, pauses `NIGHT_STOP`) & weekday eco (`11:00-14:00`). |
-| `git-sync.sh` | Hourly (`:00`) | `serverman` | Auto-pulls, commits, and pushes clean tracked changes to GitHub. |
-| `crate-sec-audit.sh` | Daily `03:00` | `root` | Audits SSH, WireGuard/Tailscale, Gluetun kill-switch, DNS, port/auth drift baselines, public endpoints, and TLS expiry. |
-| `crate-overseer.py` | Daily `06:45` | `root` | Deterministic `GREEN`/`WARN`/`CRITICAL` status, local Ollama summary (`keep_alive: 2m`), and `CRITICAL` webhook alerts. |
-| `crate-morning-briefing.sh` | Daily `07:00` | `serverman` | Generates daily morning briefing from overnight reports. |
-| `crate-storage-deep.sh` | Sun `02:00` / 1st `02:30` | `root` | Weekly short / monthly long SMART tests (`smart.csv`), mergerfs branch checks, and `mpt3sas`/Xid kernel log scans. |
-| `crate-collect.sh trends` | Sun `06:00` | `serverman` | 7-day min/avg/max vs. prior 30-day baseline anomaly detection (`latest-trends.txt`). |
-| `crate-advisor.py` | Sun `08:00` | `serverman` | Weekly read-only infrastructure review and forecasts (`monitoring/advisor/suggestions.json`). |
+---
 
-## Config & Maintenance
-- **Config:** `config/crate.conf` (mode `600`, gitignored; holds webhooks, `JELLYFIN_API_KEY`, `NIGHT_STOP`, `IGNORE_STOPPED`, power windows).
-- **Persistence:** `/etc/modules-load.d/drivetemp.conf` loads `drivetemp` on boot; `/etc/logrotate.d/crateos` rotates logs weekly.
+## 2. Scheduled Host Automation & AI Ops
+| Script / Workflow | Schedule / Trigger | Purpose & Behavior |
+| :--- | :--- | :--- |
+| `scripts/crate-telemetry.sh` | Every 5 min | Fast host/hardware telemetry sampling. |
+| `scripts/crate-collect.sh` | 10m / 15m / Weekly | Snapshots container states (`[FAIL]`/`[WARN]`), appends rolling telemetry (`vitals.csv`), and computes weekly trend anomalies. |
+| `scripts/crate-power-mode.sh auto` | Every 15 min | Evaluates active SSH sessions, CPU/GPU load, and Jellyfin playback; applies night (`00:00–07:00`) and weekday midday (`11:00–14:00`) power/eco adjustments and unloads idle Ollama models. |
+| `scripts/crate-special-sauce-nfo.sh` | Every 15 min (`*/15`) | Ensures `tvshow.nfo` files under `/mnt/storage/media/special_sauce` include `<mpaa>XXX</mpaa>` and `<tag>XXX</tag>`. |
+| `scripts/crate-sec-audit.sh` | Daily `03:00` | Audits SSH/fail2ban, WireGuard/Tailscale, Gluetun VPN exit/kill-switch, DNS, port/account drift, HTTP endpoints, and TLS certs. |
+| `scripts/crate-overseer.py` | Daily `06:45` | Deterministically grades host health (`GREEN`/`WARN`/`CRITICAL`) and summarizes findings via Ollama (`keep_alive: 2m`). |
+| `scripts/crate-morning-briefing.sh` | Daily `07:00` | Compiles the morning operational briefing. |
+| `scripts/crate-advisor.py` | Weekly Sun `08:00` | Produces capacity, thermal, and infrastructure recommendations. |
+| `scripts/crate-storage-deep.sh` | Sun `02:00` / 1st `02:30` | Runs SMART self-tests, records drive health (`smart.csv`), checks MergerFS branches, and scans `dmesg`/kernel logs for HBA/I/O/Xid errors. |
+| `scripts/crate-memory-reflect.py` | Nightly | Distills durable user/project memory updates from recent AI interactions. |
+| `scripts/git-sync.sh` | Hourly (`0 * * * *`) | Syncs clean tracked repository changes; output logged to `~/crateos-logs/git-sync.log`. |
