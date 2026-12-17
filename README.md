@@ -33,6 +33,15 @@ CrateOS started as a small Docker experiment running inside a Windows desktop, m
 
 This repository serves as both an **open-source homelab blueprint** built on accessible hardware and a **complete technical manual** documenting how every container, script, and safety boundary communicates.
 
+### Problem Statement & Core Requirements
+Consumer cloud subscriptions fragment data across closed ecosystems, while naive self-hosted setups suffer from GPU resource contention, silent drive failures, and exposed admin surfaces. CrateOS is engineered around five baseline requirements:
+
+* **Workload Isolation:** The host *shall* permanently isolate local LLM inference (Tesla P40) from media transcoding and visual workloads (RTX 3070) via NVIDIA GPU UUID pinning.
+* **Zero-Trust & Kill-Switch Boundaries:** Administrative interfaces *shall* remain restricted to Tailscale/WireGuard, and download traffic *shall* share a VPN container namespace (`crate-gluetun`) with zero host-interface fallback.
+* **Least-Privilege AI Ops:** Local AI agents *shall* inspect host telemetry read-only (`/mnt/crateos`) and execute code strictly inside an isolated sandbox (`open-terminal`), with zero root or Docker-socket access.
+* **Autonomous Reliability & Power:** The host *shall* recover unattended from power loss, audit security/SMART health on schedule, and drop idle AI VRAM draw to ~10 W overnight.
+* **Reproducible GitOps:** All configuration, scripts, and architecture docs *shall* stay version-controlled with automated secret-hygiene guards.
+
 ---
 
 ## System Architecture
@@ -64,3 +73,29 @@ flowchart LR
     OWUI --> GPU1
     VPN --> POOL
     GPU0 --> POOL
+
+---
+
+## Engineering Milestones
+
+| Phase | Milestone | Status |
+| :--- | :--- | :---: |
+| **Media & Vault** | Jellyfin (NVENC), Seerr, *arr Stack, Gluetun Kill-Switch & Immich | ✅ Complete |
+| **Storage & Backups** | SSD Boot/Weights, 24 TB LSI SAS2308 MergerFS Pool & SMART Diagnostics | ✅ Complete |
+| **Local AI Core** | Tesla P40 `dumbledore-auto` Router (`gemma4:26b` + `qwen3.8:27b`), Open Terminal & SearXNG | ✅ Complete |
+| **Autonomous Ops & Docs** | 12-Job Cron Suite, Power State Machine, SSH Telemetry Banner & Grand Library Docs | ✅ Complete |
+| **Audio & Dashboard** | Navidrome/Lidarr Pipeline, `crateos-brain` Smart Shuffle & Homarr Telemetry Widgets | 🔄 In Progress |
+| **Voice & Agentic Automation** | n8n Daily arXiv/Morning Briefing, Local STT/TTS (`whisper`/`piper`) & Living Memory | 🔄 In Progress |
+| **Ingress & Workstation** | Direct-Ingress Migration (VPS Retirement), Engineering RAG Study Tool & 10GbE Link | 📅 Planned |
+
+<details>
+<summary><strong>Future Hardware Upgrades &amp; R&amp;D</strong></summary>
+
+* **Storage & Compute Expansion:** SnapRAID parity drive, quieter custom rack/chassis airflow, and next-gen 24–48 GB VRAM GPU upgrades for larger dense models.
+* **Human-in-the-Loop AI Ops Agent:** Sandboxed agent that drafts and tests Docker Compose/script diffs in staging and opens a PR for approval before deployment.
+* **Robotics & UAV Mission Brain:** High-level mission planning on the Tesla P40 communicating over Tailscale/MCP with an onboard Jetson/Pi MAVLink or ROS 2 bridge (keeping real-time flight stabilization strictly on the flight controller).
+* **Security & Lab R&D:** Isolated cloud T-Pot honeypot and dedicated local game-server orchestration.
+
+</details>
+
+*Full architecture breakdown and detailed checklist: **[crateos_architecture_roadmap.md](./crateos_architecture_roadmap.md)***
