@@ -77,6 +77,14 @@ flowchart LR
 
 ---
 
+## Hardware & Telemetry
+
+<p align="center">
+  <img src="assets/crateos-showcase.gif" alt="CrateOS Hardware & Telemetry Showcase" width="680" />
+</p>
+
+---
+
 ## Engineering Milestones
 
 | Phase | Milestone | Status |
