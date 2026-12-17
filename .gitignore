@@ -54,3 +54,7 @@ scripts/newsletters/
 scripts/rec_history.json
 scripts/daily_context.txt
 *.log.*
+
+# Private local scripts
+*special-sauce*
+*special_sauce*

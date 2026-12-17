@@ -16,7 +16,6 @@ Triggered on interactive SSH logins (`SHLVL == 1` in `~/.bashrc`) with `~/.hushl
 | `scripts/crate-telemetry.sh` | Every 5 min | Fast host/hardware telemetry sampling. |
 | `scripts/crate-collect.sh` | 10m / 15m / Weekly | Snapshots container states (`[FAIL]`/`[WARN]`), appends rolling telemetry (`vitals.csv`), and computes weekly trend anomalies. |
 | `scripts/crate-power-mode.sh auto` | Every 15 min | Evaluates active SSH sessions, CPU/GPU load, and Jellyfin playback; applies night (`00:00–07:00`) and weekday midday (`11:00–14:00`) power/eco adjustments and unloads idle Ollama models. |
-| `scripts/crate-special-sauce-nfo.sh` | Every 15 min (`*/15`) | Ensures `tvshow.nfo` files under `/mnt/storage/media/special_sauce` include `<mpaa>XXX</mpaa>` and `<tag>XXX</tag>`. |
 | `scripts/crate-sec-audit.sh` | Daily `03:00` | Audits SSH/fail2ban, WireGuard/Tailscale, Gluetun VPN exit/kill-switch, DNS, port/account drift, HTTP endpoints, and TLS certs. |
 | `scripts/crate-overseer.py` | Daily `06:45` | Deterministically grades host health (`GREEN`/`WARN`/`CRITICAL`) and summarizes findings via Ollama (`keep_alive: 2m`). |
 | `scripts/crate-morning-briefing.sh` | Daily `07:00` | Compiles the morning operational briefing. |

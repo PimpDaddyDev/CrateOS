@@ -28,11 +28,6 @@ Open WebUI provides a unified interface backed by Ollama, SearXNG web search, an
 ---
 
 ## 3. Media Acquisition, Isolation & Metadata Pipeline
-CrateOS separates general multi-user media from adult anime (`special_sauce`) at both the filesystem and service level:
-- **Storage & Mounts:** Isolated host directory `/mnt/storage/media/special_sauce` (mode `775`, owned by `serverman:serverman`).
-  - `qbittorrent` mounts `/mnt/storage:/data` and assigns category `special-sauce` to `/data/media/special_sauce` (fed via Prowlarr `sukebei.nyaa.si` outside automated Sonarr series pulls).
-  - `jellyfin` mounts `/mnt/storage/media:/data` and maps a dedicated **Special Sauce** (`Shows`) library to `/data/special_sauce` with AniDB/AniList prioritized and library access restricted per user account.
-- **Automated NFO Tagging (`scripts/crate-special-sauce-nfo.sh`):** Runs every 15 minutes via cron to create or update `tvshow.nfo` entries in `/mnt/storage/media/special_sauce` with `<mpaa>XXX</mpaa>` and `<tag>XXX</tag>`.
 
 ---
 
