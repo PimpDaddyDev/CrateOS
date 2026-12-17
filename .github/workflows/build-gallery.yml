@@ -1,0 +1,60 @@
+name: Build Showcase Slideshow
+
+on:
+  push:
+    paths:
+      - 'assets/gallery/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-gif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Generate slideshow GIF
+        run: |
+          python3 - << 'EOF'
+          import glob
+          from PIL import Image, ImageOps
+
+          W, H = 1200, 675
+          BG = (13, 17, 23)
+          files = sorted(
+              f for f in glob.glob("assets/gallery/*")
+              if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
+          )
+          if not files:
+              raise SystemExit("No images found in assets/gallery/")
+
+          frames = []
+          for path in files:
+              img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+              img.thumbnail((W, H), Image.Resampling.LANCZOS)
+              canvas = Image.new("RGB", (W, H), BG)
+              canvas.paste(img, ((W - img.width) // 2, (H - img.height) // 2))
+              frames.append(canvas.quantize(colors=256))
+
+          frames[0].save(
+              "assets/crateos-showcase.gif",
+              save_all=True,
+              append_images=frames[1:],
+              duration=3500,
+              loop=0,
+              optimize=True,
+          )
+          print(f"Built slideshow with {len(frames)} slides.")
+          EOF
+
+      - name: Commit updated slideshow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/crateos-showcase.gif
+          git diff --cached --quiet || (git commit -m "chore: rebuild showcase slideshow GIF" && git push)
